@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surendra Kumar Y - Lead Data Engineer | Databricks</title>
+    <!-- Custom SKY Monogram SVG Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%231F4E79'/%3E%3Cstop offset='100%25' stop-color='%232E75B6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Google Sans, Inter, Arial, sans-serif' font-weight='700' font-size='24' letter-spacing='1'%3ESKY%3C/text%3E%3C/svg%3E">
+    <!-- Google Sans & Inter Fallback -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1F4E79;
+            --secondary: #18406A;
+            --accent: #2E75B6;
+            --accent-light: #9DC3E6;
+            --text: #2d3436;
+            --text-light: #5c676b;
+            --bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --surface-bg: #f8f9fa;
+            --surface-hover: #ffffff;
+            --strip-bg: #f8fafd;
+            --tag-bg: #ffffff;
+            --border: #e9ecef;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --header-grad: linear-gradient(135deg, #1F4E79 0%, #18406A 100%);
+            --stat-grad: linear-gradient(135deg, #1F4E79 0%, #18406A 100%);
+        }
+
+        /* Pure Executive Azure Navy — Dark Mode */
+        [data-theme="dark"] {
+            --primary: #F1F5F9;
+            --secondary: #0F172A;
+            --accent: #38BDF8;
+            --accent-light: #7DD3FC;
+            --text: #E2E8F0;
+            --text-light: #94A3B8;
+            --bg: #0B1120;
+            --card-bg: #151F32;
+            --surface-bg: #1B273D;
+            --surface-hover: #21304A;
+            --strip-bg: #182338;
+            --tag-bg: #0F172A;
+            --border: #263449;
+            --shadow: 0 4px 10px -1px rgba(0, 0, 0, 0.45), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.55), 0 10px 10px -5px rgba(0, 0, 0, 0.35);
+            --header-grad: linear-gradient(135deg, #0D1B2A 0%, #163050 100%);
+            --stat-grad: linear-gradient(135deg, #163050 0%, #0F233C 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Header */
+        .header {
+            background: var(--header-grad);
+            color: white;
+            padding: 64px 0 84px;
+            position: relative;
+            overflow: hidden;
+            transition: background 0.3s ease;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: var(--bg);
+            clip-path: polygon(0 100%, 100% 0, 100% 100%);
+            transition: background-color 0.3s ease;
+        }
+
+        /* Brighter, Shinier Circular Metallic Silver Theme Toggle (1-time Shimmer Border) */
+        .theme-toggle-wrapper {
+            position: absolute;
+            top: 22px;
+            right: 28px;
+            z-index: 10;
+            padding: 3px;
+            border-radius: 50%;
+            overflow: hidden;
+            display: inline-flex;
+            box-shadow: 0 0 18px rgba(255, 255, 255, 0.32), 0 6px 18px rgba(0, 0, 0, 0.3);
+        }
+
+        .theme-toggle-wrapper.shimmer::before {
+            content: '';
+            position: absolute;
+            top: -140%;
+            left: -140%;
+            width: 380%;
+            height: 380%;
+            background: conic-gradient(
+                from 0deg,
+                transparent 0deg,
+                transparent 210deg,
+                rgba(255, 255, 255, 0.7) 265deg,
+                #ffffff 310deg,
+                #bae6fd 340deg,
+                transparent 360deg
+            );
+            animation: borderShine 2s linear 1 forwards;
+            z-index: 0;
+        }
+
+        @keyframes borderShine {
+            0% { transform: rotate(0deg); opacity: 1; }
+            88% { opacity: 1; }
+            100% { transform: rotate(360deg); opacity: 0; }
+        }
+
+        .theme-toggle {
+            position: relative;
+            z-index: 1;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 255, 255, 0.95);
+            background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 38%, #ffffff 52%, #cbd5e1 80%, #f1f5f9 100%);
+            box-shadow: inset 0 2px 3px rgba(255, 255, 255, 1), inset 0 -2px 5px rgba(15, 23, 42, 0.22), 0 0 12px rgba(255, 255, 255, 0.45);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: translateY(-1px) scale(1.06);
+            box-shadow: inset 0 2px 3px rgba(255, 255, 255, 1), 0 0 20px rgba(255, 255, 255, 0.75);
+        }
+
+        .theme-toggle:active {
+            transform: scale(0.95);
+        }
+
+        .theme-toggle svg {
+            width: 20px;
+            height: 20px;
+            transition: transform 0.35s ease;
+        }
+
+        .theme-toggle:hover svg {
+            transform: rotate(-14deg) scale(1.08);
+        }
+
+        /* Explicit specificity so only ONE icon displays per mode */
+        .theme-toggle .icon-sun { display: none; }
+        .theme-toggle .icon-moon { display: block; }
+        [data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+        [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-section {
+            flex: 1;
+        }
+
+        .name {
+            font-family: 'Google Sans', 'Inter', sans-serif;
+            font-size: 3.3rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #ffffff 0%, #dbeafe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .title {
+            font-size: 1.28rem;
+            font-weight: 400;
+            opacity: 0.92;
+            margin-bottom: 25px;
+            letter-spacing: 0.5px;
+        }
+
+        .contact-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.11);
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: white;
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.22);
+            transform: translateY(-2px);
+        }
+
+        .contact-item i {
+            font-size: 0.9rem;
+        }
+
+        /* Profile Image — Perfectly Centered Face inside Circle */
+        .profile-image-container {
+            position: relative;
+            width: 185px;
+            height: 185px;
+            flex-shrink: 0;
+        }
+
+        .profile-image-frame {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+            background: #464c52;
+        }
+
+        .profile-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 14%;
+            transform: scale(1.13) translate(-4.5%, 2.5%);
+        }
+
+        .profile-ring {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border: 2px solid rgba(255, 255, 255, 0.22);
+            border-radius: 50%;
+            animation: rotate 20s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: #2E75B6;
+            color: white;
+            box-shadow: 0 4px 15px rgba(46, 117, 182, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: #9DC3E6;
+            color: #18406A;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(46, 117, 182, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.35);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: -40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .section-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        [data-theme="dark"] .section-icon {
+            color: #0B1120;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* Summary */
+        .summary-text {
+            font-size: 1.04rem;
+            line-height: 1.8;
+            color: var(--text-light);
+        }
+
+        .summary-text strong,
+        .timeline-details strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        /* Core Competencies Strip */
+        .core-competencies {
+            background: var(--strip-bg);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin: 22px 0 0;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .core-comp-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .core-comp-items {
+            font-size: 0.92rem;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* 4 Highlight Stat Blocks */
+        .highlight-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-top: 26px;
+        }
+
+        .stat-card {
+            background: var(--stat-grad);
+            color: #ffffff;
+            padding: 24px 16px;
+            border-radius: 12px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 112px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 6px;
+            color: #ffffff;
+        }
+
+        .stat-number.stat-text-lg {
+            font-size: 1.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.88rem;
+            opacity: 0.9;
+            font-weight: 400;
+            color: #E2E8F0;
+        }
+
+        /* Experience & Education Timeline — Line starts precisely at center of first dot */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 12px;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--accent), var(--accent-light));
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 30px;
+            padding-left: 30px;
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -36px;
+            top: 5px;
+            width: 15px;
+            height: 15px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 3px solid var(--card-bg);
+            box-shadow: 0 0 0 3px var(--accent);
+            z-index: 1;
+        }
+
+        .timeline-content {
+            background: var(--surface-bg);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            background: var(--surface-hover);
+            box-shadow: var(--shadow);
+            transform: translateX(5px);
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .timeline-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .timeline-company {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .timeline-date {
+            background: var(--accent);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        [data-theme="dark"] .timeline-date {
+            color: #0B1120;
+            font-weight: 600;
+        }
+
+        .timeline-details {
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        .timeline-details li {
+            padding: 7px 0;
+            padding-left: 20px;
+            position: relative;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.65;
+        }
+
+        .timeline-details li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .project-card {
+            background: var(--surface-bg);
+            border-radius: 12px;
+            padding: 25px;
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--accent);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+            background: var(--surface-hover);
+        }
+
+        .project-title {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.06rem;
+            margin-bottom: 10px;
+        }
+
+        .project-desc {
+            font-size: 0.92rem;
+            color: var(--text-light);
+            line-height: 1.65;
+            margin-bottom: 16px;
+            flex: 1;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .project-tag {
+            background: var(--tag-bg);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            transition: all 0.25s ease;
+        }
+
+        .project-tag:hover {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        [data-theme="dark"] .project-tag:hover {
+            color: #0B1120;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 22px;
+        }
+
+        .skill-category {
+            background: var(--surface-bg);
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+            background: var(--surface-hover);
+        }
+
+        .skill-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .skill-icon {
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        [data-theme="dark"] .skill-icon {
+            color: #0B1120;
+        }
+
+        .skill-name {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.08rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            background: var(--tag-bg);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--text);
+            border: 1px solid var(--border);
+            transition: all 0.25s ease;
+            cursor: default;
+        }
+
+        .skill-tag:hover {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+            transform: scale(1.04);
+        }
+
+        [data-theme="dark"] .skill-tag:hover {
+            color: #0B1120;
+            font-weight: 500;
+        }
+
+        /* Certifications with Badge Logos */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .cert-card {
+            background: var(--surface-bg);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .cert-card:hover {
+            transform: translateX(5px);
+            box-shadow: var(--shadow);
+            background: var(--surface-hover);
+        }
+
+        .cert-logo {
+            width: 64px;
+            height: 64px;
+            object-fit: contain;
+            flex-shrink: 0;
+            border-radius: 8px;
+        }
+
+        .cert-info {
+            flex: 1;
+        }
+
+        .cert-provider {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--accent);
+            margin-bottom: 4px;
+        }
+
+        .cert-name {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.96rem;
+            line-height: 1.4;
+        }
+
+        /* Languages Section (Pill style matching Key Projects) */
+        .languages-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .languages-pills .project-tag {
+            padding: 8px 22px;
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+
+        /* Footer (Clickable Social Icons) */
+        .footer {
+            text-align: center;
+            padding: 26px 20px 44px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: #1F4E79;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .social-link:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(46, 117, 182, 0.4);
+        }
+
+        [data-theme="dark"] .social-link:hover {
+            color: #0B1120;
+        }
+
+        /* Global safety */
+        img { max-width: 100%; height: auto; display: block; }
+        * { min-width: 0; }
+        .timeline-title, .project-title, .cert-name,
+        .cert-provider, .skill-name, .summary-text,
+        .timeline-details li { overflow-wrap: break-word; word-break: break-word; }
+
+        /* Tablet: 769px – 1024px */
+        @media screen and (max-width: 1024px) and (min-width: 769px) {
+            .container { padding: 0 24px; }
+            .name { font-size: 2.7rem; }
+            .profile-image-container { width: 155px; height: 155px; }
+            .highlight-stats { grid-template-columns: repeat(2, 1fr); }
+            .skills-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+            .projects-grid { grid-template-columns: repeat(2, 1fr); }
+            .cert-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        /* Mobile: <= 768px (Screen Only — Never affects A4 Print) */
+        @media screen and (max-width: 768px) {
+            .container { padding: 0 16px; }
+            .header { padding: 62px 0 56px; }
+            .theme-toggle-wrapper { top: 14px; right: 16px; }
+            .main-content { margin-top: -20px; }
+            .header-content {
+                flex-direction: column-reverse;
+                align-items: center;
+                text-align: center;
+                gap: 20px;
+            }
+            .profile-image-container { width: 135px; height: 135px; }
+            .name { font-size: 2rem; }
+            .title { font-size: 1rem; letter-spacing: 0.3px; margin-bottom: 16px; }
+            .contact-grid { justify-content: center; gap: 8px; }
+            .contact-item { font-size: 0.82rem; padding: 6px 12px; }
+            .action-buttons { justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+            .btn { padding: 10px 22px; font-size: 0.88rem; }
+            .section { padding: 20px; margin-bottom: 16px; border-radius: 12px; }
+            .section-header { margin-bottom: 18px; }
+            .section-title { font-size: 1.2rem; }
+            .summary-text { font-size: 0.95rem; }
+            .highlight-stats { grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 18px; }
+            .stat-card { padding: 16px 10px; min-height: 92px; }
+            .stat-number { font-size: 1.55rem; }
+            .stat-number.stat-text-lg { font-size: 1.2rem; }
+            .stat-label { font-size: 0.8rem; }
+            .timeline { padding-left: 16px; }
+            .timeline::before { top: 11px; }
+            .timeline-item { padding-left: 18px; padding-bottom: 22px; }
+            .timeline-dot { left: -22px; width: 12px; height: 12px; }
+            .timeline-content { padding: 16px; }
+            .timeline-header { flex-direction: column; gap: 6px; }
+            .timeline-title { font-size: 1rem; }
+            .timeline-company { font-size: 0.9rem; }
+            .timeline-date { font-size: 0.8rem; align-self: flex-start; }
+            .timeline-details li { font-size: 0.88rem; }
+            .skills-grid { grid-template-columns: 1fr; gap: 14px; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .cert-grid { grid-template-columns: 1fr; gap: 12px; }
+            .social-links { flex-wrap: wrap; justify-content: center; }
+            .section:hover, .timeline-content:hover, .skill-category:hover,
+            .cert-card:hover, .project-card:hover { transform: none; box-shadow: none; }
+            .section:hover { box-shadow: var(--shadow); }
+        }
+
+        /* Small Mobile: <= 480px (Screen Only) */
+        @media screen and (max-width: 480px) {
+            .container { padding: 0 12px; }
+            .header { padding: 56px 0 46px; }
+            .main-content { margin-top: -14px; }
+            .profile-image-container { width: 110px; height: 110px; }
+            .name { font-size: 1.75rem; }
+            .title { font-size: 0.88rem; }
+            .contact-grid { gap: 6px; }
+            .contact-item { font-size: 0.76rem; padding: 5px 10px; }
+            .btn { padding: 9px 18px; font-size: 0.82rem; }
+            .section { padding: 16px; border-radius: 10px; }
+            .section-icon { width: 36px; height: 36px; font-size: 0.9rem; border-radius: 9px; }
+            .section-title { font-size: 1.05rem; }
+            .summary-text { font-size: 0.88rem; line-height: 1.7; }
+            .highlight-stats { gap: 8px; }
+            .stat-card { padding: 12px 8px; border-radius: 10px; min-height: 82px; }
+            .stat-number { font-size: 1.35rem; }
+            .stat-number.stat-text-lg { font-size: 1.05rem; }
+            .stat-label { font-size: 0.74rem; }
+            .timeline { padding-left: 12px; }
+            .timeline::before { top: 10px; }
+            .timeline-item { padding-left: 14px; padding-bottom: 18px; }
+            .timeline-dot { left: -18px; width: 10px; height: 10px; }
+            .timeline-content { padding: 12px; border-radius: 10px; }
+            .timeline-title { font-size: 0.92rem; }
+            .timeline-company { font-size: 0.84rem; }
+            .timeline-date { font-size: 0.74rem; padding: 3px 8px; }
+            .timeline-details li { font-size: 0.82rem; padding: 5px 0 5px 14px; line-height: 1.55; }
+            .skill-category { padding: 14px; border-radius: 10px; }
+            .skill-name { font-size: 0.95rem; }
+            .skill-tag { font-size: 0.74rem; padding: 4px 9px; }
+            .cert-card { padding: 14px; }
+            .cert-logo { width: 52px; height: 52px; }
+            .cert-name { font-size: 0.88rem; }
+            .project-card { padding: 14px; border-radius: 10px; }
+            .project-title { font-size: 0.9rem; }
+            .project-desc { font-size: 0.8rem; }
+            .project-tag { font-size: 0.72rem; padding: 3px 8px; }
+            .footer { padding: 20px 12px 30px; }
+            .social-link { width: 38px; height: 38px; font-size: 0.95rem; }
+        }
+
+        /* ============================================
+           COMPACT A4 PRINT / SAVE-AS-PDF STYLES (Clickable Links + Footer Icons)
+           ============================================ */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 9mm 10mm;
+            }
+            :root, [data-theme="dark"] {
+                --primary: #1F4E79 !important;
+                --secondary: #18406A !important;
+                --accent: #2E75B6 !important;
+                --accent-light: #9DC3E6 !important;
+                --text: #1f2937 !important;
+                --text-light: #374151 !important;
+                --bg: #ffffff !important;
+                --card-bg: #ffffff !important;
+                --surface-bg: #f8fafc !important;
+                --strip-bg: #f8fafd !important;
+                --tag-bg: #ffffff !important;
+                --border: #d1d5db !important;
+                --header-grad: linear-gradient(135deg, #1F4E79 0%, #18406A 100%) !important;
+                --stat-grad: linear-gradient(135deg, #1F4E79 0%, #18406A 100%) !important;
+            }
+            body {
+                background: #ffffff !important;
+                color: #1f2937 !important;
+                font-size: 10.5px !important;
+                line-height: 1.45 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .action-buttons, .theme-toggle-wrapper, .profile-ring {
+                display: none !important;
+            }
+            .container {
+                max-width: 100% !important;
+                padding: 0 !important;
+            }
+            .header {
+                padding: 18px 22px !important;
+                border-radius: 10px !important;
+                margin-bottom: 12px !important;
+                overflow: visible !important;
+            }
+            .header::before {
+                display: none !important;
+            }
+            .header-content {
+                flex-direction: row !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                text-align: left !important;
+                gap: 20px !important;
+            }
+            .name {
+                font-size: 24px !important;
+                margin-bottom: 4px !important;
+                background: none !important;
+                -webkit-text-fill-color: #ffffff !important;
+                color: #ffffff !important;
+            }
+            .title {
+                font-size: 12.5px !important;
+                margin-bottom: 10px !important;
+            }
+            .contact-grid {
+                justify-content: flex-start !important;
+                gap: 6px !important;
+                margin-bottom: 0 !important;
+            }
+            .contact-item {
+                font-size: 9.5px !important;
+                padding: 4px 9px !important;
+                position: relative !important;
+                z-index: 5 !important;
+                pointer-events: auto !important;
+            }
+            .profile-image-container {
+                width: 96px !important;
+                height: 96px !important;
+            }
+            .main-content {
+                margin-top: 0 !important;
+            }
+            .fade-in {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+            .section {
+                box-shadow: none !important;
+                border: 1px solid #e2e8f0 !important;
+                border-radius: 10px !important;
+                padding: 14px 16px !important;
+                margin-bottom: 10px !important;
+                break-inside: auto !important;
+            }
+            .section-header {
+                margin-bottom: 10px !important;
+                padding-bottom: 7px !important;
+                gap: 8px !important;
+                break-after: avoid !important;
+                page-break-after: avoid !important;
+            }
+            .section-icon {
+                width: 26px !important;
+                height: 26px !important;
+                font-size: 11px !important;
+                border-radius: 6px !important;
+                color: #ffffff !important;
+            }
+            .section-title {
+                font-size: 14px !important;
+            }
+            .summary-text {
+                font-size: 10.5px !important;
+                line-height: 1.5 !important;
+            }
+            .core-competencies {
+                padding: 8px 12px !important;
+                margin-top: 10px !important;
+            }
+            .core-comp-label {
+                font-size: 8.5px !important;
+                margin-bottom: 4px !important;
+            }
+            .core-comp-items {
+                font-size: 9.5px !important;
+                line-height: 1.45 !important;
+            }
+            .highlight-stats {
+                grid-template-columns: repeat(4, 1fr) !important;
+                gap: 8px !important;
+                margin-top: 10px !important;
+                break-inside: avoid !important;
+            }
+            .stat-card {
+                padding: 10px 6px !important;
+                min-height: auto !important;
+                border-radius: 8px !important;
+            }
+            .stat-number {
+                font-size: 15px !important;
+                margin-bottom: 2px !important;
+            }
+            .stat-number.stat-text-lg {
+                font-size: 12px !important;
+            }
+            .stat-label {
+                font-size: 8.5px !important;
+            }
+            .timeline {
+                padding-left: 16px !important;
+            }
+            .timeline::before {
+                top: 10px !important;
+                width: 2px !important;
+            }
+            .timeline-item {
+                padding-left: 16px !important;
+                padding-bottom: 10px !important;
+                break-inside: avoid !important;
+            }
+            .timeline-dot {
+                left: -21px !important;
+                top: 4px !important;
+                width: 11px !important;
+                height: 11px !important;
+                border-width: 2px !important;
+                box-shadow: 0 0 0 2px var(--accent) !important;
+            }
+            .timeline-content {
+                padding: 10px 14px !important;
+                border-radius: 8px !important;
+            }
+            .timeline-header {
+                margin-bottom: 4px !important;
+            }
+            .timeline-title {
+                font-size: 12px !important;
+            }
+            .timeline-company {
+                font-size: 10.5px !important;
+            }
+            .timeline-date {
+                font-size: 9px !important;
+                padding: 2px 9px !important;
+                color: #ffffff !important;
+            }
+            .timeline-details {
+                margin-top: 5px !important;
+            }
+            .timeline-details li {
+                font-size: 10px !important;
+                padding: 2.5px 0 2.5px 14px !important;
+                line-height: 1.42 !important;
+            }
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 10px !important;
+            }
+            .project-card {
+                padding: 11px 13px !important;
+                border-radius: 8px !important;
+                break-inside: avoid !important;
+            }
+            .project-title {
+                font-size: 11px !important;
+                margin-bottom: 5px !important;
+            }
+            .project-desc {
+                font-size: 9.5px !important;
+                line-height: 1.42 !important;
+                margin-bottom: 8px !important;
+            }
+            .project-tags {
+                gap: 4px !important;
+            }
+            .project-tag {
+                font-size: 8.5px !important;
+                padding: 2px 7px !important;
+            }
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 10px !important;
+            }
+            .skill-category {
+                padding: 10px 12px !important;
+                border-radius: 8px !important;
+                break-inside: avoid !important;
+            }
+            .skill-header {
+                margin-bottom: 7px !important;
+            }
+            .skill-icon {
+                width: 22px !important;
+                height: 22px !important;
+                font-size: 10px !important;
+                border-radius: 5px !important;
+                color: #ffffff !important;
+            }
+            .skill-name {
+                font-size: 11px !important;
+            }
+            .skill-tags {
+                gap: 4px !important;
+            }
+            .skill-tag {
+                font-size: 8.5px !important;
+                padding: 2.5px 8px !important;
+            }
+            .cert-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 10px !important;
+            }
+            .cert-card {
+                padding: 10px 12px !important;
+                gap: 10px !important;
+                border-radius: 8px !important;
+                break-inside: avoid !important;
+            }
+            .cert-logo {
+                width: 40px !important;
+                height: 40px !important;
+            }
+            .cert-provider {
+                font-size: 8px !important;
+                margin-bottom: 2px !important;
+            }
+            .cert-name {
+                font-size: 10px !important;
+                line-height: 1.3 !important;
+            }
+            .languages-pills {
+                gap: 8px !important;
+            }
+            .languages-pills .project-tag {
+                padding: 4px 14px !important;
+                font-size: 9.5px !important;
+            }
+            /* Clickable Footer Social Icons in PDF */
+            .footer {
+                display: block !important;
+                padding: 8px 0 4px !important;
+                break-inside: avoid !important;
+            }
+            .social-links {
+                gap: 12px !important;
+            }
+            .social-link {
+                width: 30px !important;
+                height: 30px !important;
+                font-size: 13px !important;
+                background: #1F4E79 !important;
+                color: #ffffff !important;
+                pointer-events: auto !important;
+            }
+        }
+
+        /* Scroll Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <!-- Bright Circular Metallic Silver Theme Toggle with 1-time Shiny Border -->
+        <div class="theme-toggle-wrapper shimmer" id="themeToggleWrapper">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle Dark or Light Mode" title="Switch Theme">
+                <!-- Sleek Embossed Moon SVG (shown in Light Mode to switch to Dark) -->
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" fill="#1e293b" stroke="#0f172a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <!-- Crisp Radiant Sun SVG (shown in Dark Mode to switch to Light) -->
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="4.5" fill="#d97706" stroke="#92400e" stroke-width="1.4"/>
+                    <path d="M12 2.5V4.8M12 19.2V21.5M4.8 12H2.5M21.5 12H19.2M5.64 5.64L7.26 7.26M16.74 16.74L18.36 18.36M18.36 5.64L16.74 7.26M7.26 16.74L5.64 18.36" stroke="#92400e" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="container">
+            <div class="header-content">
+                <div class="profile-section">
+                    <h1 class="name">Surendra Kumar Y</h1>
+                    <p class="title">Lead Data Engineer | Databricks</p>
+
+                    <div class="contact-grid">
+                        <a href="mailto:surendra11884@gmail.com" class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>surendra11884@gmail.com</span>
+                        </a>
+                        <a href="tel:+918985215751" class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+91 8985215751</span>
+                        </a>
+                        <span class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>India</span>
+                        </span>
+                        <a href="https://www.linkedin.com/in/surendra-kumar-y/" target="_blank" rel="noopener noreferrer" class="contact-item">
+                            <i class="fab fa-linkedin"></i>
+                            <span>LinkedIn</span>
+                        </a>
+                        <a href="https://github.com/SurendraKumarY" target="_blank" rel="noopener noreferrer" class="contact-item">
+                            <i class="fab fa-github"></i>
+                            <span>GitHub</span>
+                        </a>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button type="button" onclick="downloadResumePDF()" class="btn btn-primary">
+                            <i class="fas fa-download"></i>
+                            Download Resume
+                        </button>
+                        <a href="mailto:surendra11884@gmail.com" class="btn btn-secondary">
+                            <i class="fas fa-paper-plane"></i>
+                            Contact Me
+                        </a>
+                    </div>
+                </div>
+
+                <div class="profile-image-container">
+                    <div class="profile-ring"></div>
+                    <div class="profile-image-frame">
+                        <img src="profile.png" alt="Surendra Kumar Y" class="profile-image">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content container">
+        <!-- Professional Summary -->
+        <section class="section fade-in">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <h2 class="section-title">Professional Summary</h2>
+            </div>
+            <p class="summary-text">
+                Lead Data Engineer with over <strong>9+ years</strong> of experience, specializing for the last <strong>5+ years</strong> in designing, building, and scaling cloud-native data platforms on <strong>Microsoft Azure</strong> and <strong>Azure Databricks</strong>. Expertise in architecting end-to-end Lakehouse solutions using <strong>PySpark, Spark SQL, Delta Lake, Medallion Architecture, and Dimensional Modelling</strong>. Proven track record in building real-time and batch ETL pipelines, <strong>SCD Type 2</strong> and <strong>attribute-level audit frameworks</strong>, and automated <strong>Azure DevOps</strong> CI/CD workflows that power enterprise-level analytics.
+            </p>
+            <div class="core-competencies">
+                <div class="core-comp-label">Core Competencies</div>
+                <div class="core-comp-items">
+                    Azure Databricks &nbsp;·&nbsp; Data Lakehouse &amp; Medallion Architecture &nbsp;·&nbsp; Delta Lake &nbsp;·&nbsp; PySpark &amp; Spark SQL &nbsp;·&nbsp; ETL/ELT Pipeline Development &nbsp;·&nbsp; Spark Declarative Pipelines &nbsp;·&nbsp; Azure Data Factory (ADF) &nbsp;·&nbsp; Apache Kafka &nbsp;·&nbsp; Dimensional Modelling (SCD Type 2 &amp; Type 4 Audit) &nbsp;·&nbsp; Azure DevOps CI/CD &nbsp;·&nbsp; Team Lead &amp; Mentoring &nbsp;·&nbsp; Functional &amp; Data Flow Mapping &nbsp;·&nbsp; Client Collaboration &amp; Agile Delivery
+                </div>
+            </div>
+
+            <!-- 4 Highlight Blue Blocks -->
+            <div class="highlight-stats">
+                <div class="stat-card">
+                    <div class="stat-number">9+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">5+</div>
+                    <div class="stat-label">Years in Databricks</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">Team Size Mentored &amp; Co-Led</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number stat-text-lg">Client-Facing</div>
+                    <div class="stat-label">Functional Anchor</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Professional Experience -->
+        <section class="section fade-in">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <h2 class="section-title">Professional Experience</h2>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <div>
+                                <div class="timeline-title">Lead Data Engineer</div>
+                                <div class="timeline-company">NexTurn India Pvt. Ltd.</div>
+                            </div>
+                            <span class="timeline-date">Jun 2024 – Present</span>
+                        </div>
+                        <ul class="timeline-details">
+                            <li>Led end-to-end <strong>Azure Databricks</strong> Lakehouse implementations, ingesting real-time streams from <strong>Apache Kafka</strong> and batch datasets from <strong>Enterprise Databases</strong> into <strong>Delta Lake</strong>.</li>
+                            <li>Design scalable <strong>Medallion Architecture</strong> (Bronze, Silver, Gold) pipelines using <strong>PySpark, Spark SQL</strong>, and <strong>Azure Data Factory (ADF)</strong>, maintaining <strong>SCD Type 2</strong> history in Silver and conformed <strong>Dimensional Models</strong> (Fact &amp; Dimension tables) in Gold.</li>
+                            <li>Implemented a dedicated <strong>Attribute-Level Audit Framework (SCD Type 4 pattern)</strong> alongside Gold-layer dimensions, synchronized with Silver SCD versions to provide granular insert, update, and delete traceability for business verification.</li>
+                            <li>Built and maintained the <strong>Analytical &amp; Decision Consumption Layer</strong> using <strong>Materialized Views</strong> and standard views—automating post-batch refreshes to serve downstream enterprise analytics and <strong>Power BI</strong> reporting.</li>
+                            <li>Own production stability through proactive <strong>production bug debugging</strong>, root-cause analysis, and automated multi-environment deployments via <strong>Azure DevOps</strong> CI/CD pipelines.</li>
+                            <li>Lead <strong>stakeholder engagement, architecture walkthroughs, PPT presentations, and UAT sign-offs</strong>, clearly articulating the <strong>single source of truth</strong> across multi-source integrations so business users can transparently verify and audit Gold-layer data.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <div>
+                                <div class="timeline-title">Data Engineer</div>
+                                <div class="timeline-company">Aarvee Associates – SRA OSS India Pvt. Ltd.</div>
+                            </div>
+                            <span class="timeline-date">Jul 2017 – Jun 2024</span>
+                        </div>
+                        <ul class="timeline-details">
+                            <li>Built and maintained scalable cloud ETL pipelines on <strong>Microsoft Azure</strong> using <strong>Azure Databricks</strong>, <strong>Azure Data Factory</strong>, <strong>PySpark</strong>, and <strong>Spark SQL</strong> over <strong>Parquet</strong> and <strong>Delta tables</strong>.</li>
+                            <li>Designed dimensional data warehouses and Lakehouse layers to consolidate multi-source operational databases into analytics-ready consumption datasets.</li>
+                            <li>Developed enterprise BI solutions, ETL workflows, and reporting models during the earlier phase of the tenure using <strong>Power BI, SQL Server, and SSIS</strong>.</li>
+                            <li>Automated recurring pipeline orchestration, data quality validations, and deployment workflows using <strong>Azure DevOps</strong>.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Projects -->
+        <section class="section fade-in">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-project-diagram"></i>
+                </div>
+                <h2 class="section-title">Key Projects</h2>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-title">Enterprise Lakehouse, SCD Type 4 Audit &amp; Consumption Layer Platform</div>
+                    <div class="project-desc">Architected a unified Medallion Lakehouse on Azure Databricks integrating Apache Kafka streams and relational database batch loads. Maintained SCD Type 2 history in Silver and delivered Star Schema Fact/Dimension tables plus an attribute-level SCD Type 4 Audit Table in Gold. Built an automated consumption layer of Materialized Views and standard views refreshed post daily batch runs to power downstream enterprise analytics and Power BI, backed by full stakeholder UAT walkthroughs and audit verification.</div>
+                    <div class="project-tags">
+                        <span class="project-tag">Azure Databricks</span>
+                        <span class="project-tag">PySpark</span>
+                        <span class="project-tag">Spark SQL</span>
+                        <span class="project-tag">Delta Lake</span>
+                        <span class="project-tag">Apache Kafka</span>
+                        <span class="project-tag">Azure Data Factory</span>
+                        <span class="project-tag">Materialized Views</span>
+                        <span class="project-tag">Power BI</span>
+                        <span class="project-tag">Azure DevOps</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-title">Conformed Dimensional Data Warehouse &amp; Automated Analytics Platform</div>
+                    <div class="project-desc">Engineered modular ETL pipelines orchestrated through Azure Data Factory and Databricks to transform multi-source operational data into Bronze, Silver, and Gold Delta tables. Applied Spark SQL optimizations and dimensional modelling to establish a unified single source of truth for downstream analytical and decision layers, with automated CI/CD releases managed via Azure DevOps.</div>
+                    <div class="project-tags">
+                        <span class="project-tag">Microsoft Azure</span>
+                        <span class="project-tag">Azure Databricks</span>
+                        <span class="project-tag">Python</span>
+                        <span class="project-tag">Spark SQL</span>
+                        <span class="project-tag">Delta Tables</span>
+                        <span class="project-tag">Parquet</span>
+                        <span class="project-tag">Azure Data Factory</span>
+                        <span class="project-tag">Azure DevOps</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-title">Unity Catalog Governance Framework</div>
+                    <div class="project-desc">Enterprise UC implementation — three-level namespace, fine-grained access controls, row/column-level security, data lineage tracking, and audit logging across multi-workspace Databricks deployments.</div>
+                    <div class="project-tags">
+                        <span class="project-tag">Unity Catalog</span>
+                        <span class="project-tag">Data Governance</span>
+                        <span class="project-tag">Access Controls</span>
+                        <span class="project-tag">Audit Logging</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-title">DAB CI/CD Deployment Framework</div>
+                    <div class="project-desc">Databricks Asset Bundle CI/CD best practices — automated workspace deployment, environment promotion, and version-controlled Databricks Jobs, pipelines, and clusters across enterprise environments.</div>
+                    <div class="project-tags">
+                        <span class="project-tag">Asset Bundles</span>
+                        <span class="project-tag">CI/CD</span>
+                        <span class="project-tag">Azure DevOps</span>
+                        <span class="project-tag">Python</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Skills -->
+        <section class="section fade-in">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h2 class="section-title">Technical Skills</h2>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <div class="skill-header">
+                        <div class="skill-icon"><i class="fas fa-database"></i></div>
+                        <span class="skill-name">Databricks</span>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Databricks Lakehouse</span>
+                        <span class="skill-tag">Unity Catalog</span>
+                        <span class="skill-tag">Delta Lake</span>
+                        <span class="skill-tag">Auto Loader</span>
+                        <span class="skill-tag">Structured Streaming</span>
+                        <span class="skill-tag">Lakeflow (Declarative Pipelines)</span>
+                        <span class="skill-tag">Liquid Clustering</span>
+                        <span class="skill-tag">Predictive Optimization</span>
+                        <span class="skill-tag">Serverless Compute</span>
+                        <span class="skill-tag">Databricks Asset Bundles (DABs)</span>
+                        <span class="skill-tag">Photon</span>
+                        <span class="skill-tag">Databricks SQL</span>
+                        <span class="skill-tag">Genie AI/BI</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <div class="skill-header">
+                        <div class="skill-icon"><i class="fab fa-microsoft"></i></div>
+                        <span class="skill-name">Microsoft Azure</span>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Azure Data Factory (ADF)</span>
+                        <span class="skill-tag">Azure Databricks</span>
+                        <span class="skill-tag">ADLS Gen2</span>
+                        <span class="skill-tag">Azure Blob Storage</span>
+                        <span class="skill-tag">Azure Key Vault</span>
+                        <span class="skill-tag">Logic Apps</span>
+                        <span class="skill-tag">Azure DevOps</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <div class="skill-header">
+                        <div class="skill-icon"><i class="fas fa-layer-group"></i></div>
+                        <span class="skill-name">Data Engineering</span>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Medallion Architecture</span>
+                        <span class="skill-tag">Dimensional Modelling (SCD Type 2 &amp; 4)</span>
+                        <span class="skill-tag">ETL / ELT Pipelines</span>
+                        <span class="skill-tag">Performance Tuning &amp; Join Optimization</span>
+                        <span class="skill-tag">Parquet / JSON / CSV / Delta</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <div class="skill-header">
+                        <div class="skill-icon"><i class="fas fa-terminal"></i></div>
+                        <span class="skill-name">Languages &amp; Processing</span>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">SQL</span>
+                        <span class="skill-tag">PySpark</span>
+                        <span class="skill-tag">Spark SQL</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <div class="skill-header">
+                        <div class="skill-icon"><i class="fas fa-cogs"></i></div>
+                        <span class="skill-name">Analytics, DevOps &amp; Governance</span>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Power BI</span>
+                        <span class="skill-tag">Consumption &amp; Decision Layer</span>
+                        <span class="skill-tag">Azure DevOps (CI/CD)</span>
+                        <span class="skill-tag">Production Debugging</span>
+                        <span class="skill-tag">Single Source of Truth Audits</span>
+                        <span class="skill-tag">Stakeholder Alignment &amp; UAT</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications -->
+        <section class="section fade-in">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-certificate"></i>
+                </div>
+                <h2 class="section-title">Certifications</h2>
+            </div>
+            <div class="cert-grid">
+                <div class="cert-card">
+                    <img src="images/db-de-pro.png" alt="Databricks Certified Data Engineer Professional" class="cert-logo">
+                    <div class="cert-info">
+                        <div class="cert-provider">Databricks</div>
+                        <div class="cert-name">Databricks Certified Data Engineer Professional</div>
+                    </div>
+                </div>
+
+                <div class="cert-card">
+                    <img src="images/db-de-assoc.png" alt="Databricks Certified Data Engineer Associate" class="cert-logo">
+                    <div class="cert-info">
+                        <div class="cert-provider">Databricks</div>
+                        <div class="cert-name">Databricks Certified Data Engineer Associate</div>
+                    </div>
+                </div>
+
+                <div class="cert-card">
+                    <img src="images/db-genai.png" alt="Databricks Certified Generative AI Engineer Associate" class="cert-logo">
+                    <div class="cert-info">
+                        <div class="cert-provider">Databricks</div>
+                        <div class="cert-name">Databricks Certified Generative AI Engineer Associate</div>
+                    </div>
+                </div>
+
+                <div class="cert-card">
+                    <img src="images/ms-powerbi.png" alt="Microsoft Certified: Power BI Data Analyst Associate" class="cert-logo">
+                    <div class="cert-info">
+                        <div class="cert-provider">Microsoft</div>
+                        <div class="cert-name">Microsoft Certified: Power BI Data Analyst Associate</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education -->
+        <section class="section fade-in">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h2 class="section-title">Education</h2>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <div>
+                                <div class="timeline-title">Bachelor of Technology</div>
+                                <div class="timeline-company">RGUKT, RK Valley, Andhra Pradesh</div>
+                            </div>
+                            <span class="timeline-date">2013 – 2017</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <div>
+                                <div class="timeline-title">Intermediate (PUC)</div>
+                                <div class="timeline-company">RGUKT, RK Valley, Andhra Pradesh</div>
+                            </div>
+                            <span class="timeline-date">2011 – 2013</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <div>
+                                <div class="timeline-title">SSC</div>
+                                <div class="timeline-company">ZPP High School, Gavaravaram, Andhra Pradesh</div>
+                            </div>
+                            <span class="timeline-date">2011</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Languages -->
+        <section class="section fade-in">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-language"></i>
+                </div>
+                <h2 class="section-title">Languages</h2>
+            </div>
+            <div class="languages-pills">
+                <span class="project-tag">English</span>
+                <span class="project-tag">Telugu</span>
+                <span class="project-tag">Hindi</span>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer (Clickable Social Icons — Also included in PDF) -->
+    <footer class="footer">
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/surendra-kumar-y/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="https://github.com/SurendraKumarY" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub">
+                <i class="fab fa-github"></i>
+            </a>
+            <a href="mailto:surendra11884@gmail.com" class="social-link" aria-label="Email">
+                <i class="fas fa-envelope"></i>
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll Animation
+        function handleScrollAnimation() {
+            const elements = document.querySelectorAll('.fade-in');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 120;
+
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+
+        // Dark / Light Mode Toggle (Default: Light Mode)
+        const themeToggle = document.getElementById('themeToggle');
+        const themeToggleWrapper = document.getElementById('themeToggleWrapper');
+
+        function applyTheme(theme) {
+            if (theme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+            }
+        }
+
+        themeToggle.addEventListener('click', () => {
+            themeToggleWrapper.classList.remove('shimmer');
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            applyTheme(isDark ? 'light' : 'dark');
+        });
+
+        // Print / Download Resume PDF with automatic filename
+        const originalTitle = document.title;
+        const pdfFileName = 'Surendra-Kumar_Data-Engineer_Resume';
+
+        window.addEventListener('beforeprint', () => {
+            document.querySelectorAll('.fade-in').forEach(el => el.classList.add('visible'));
+            document.title = pdfFileName;
+        });
+
+        window.addEventListener('afterprint', () => {
+            document.title = originalTitle;
+        });
+
+        function downloadResumePDF() {
+            document.querySelectorAll('.fade-in').forEach(el => el.classList.add('visible'));
+            document.title = pdfFileName;
+            window.print();
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            applyTheme('light');
+            handleScrollAnimation();
+        });
+
+        window.addEventListener('scroll', handleScrollAnimation);
+    </script>
+</body>
+</html>
